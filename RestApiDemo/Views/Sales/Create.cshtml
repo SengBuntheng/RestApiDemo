@@ -1,0 +1,40 @@
+﻿@model RestApiDemo.ViewModels.SaleViewModel
+
+@{
+    ViewData["Title"] = "Create Sale";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="mb-3">
+    <label for="categorySelect" class="form-label">Filter Products by Category</label>
+    <select id="categorySelect" class="form-select">
+        <option value="">All Categories</option>
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category.Value">@category.Text</option>
+        }
+    </select>
+</div>
+
+<div id="productListContainer">
+    <!-- Products with images will be loaded here -->
+</div>
+
+@section Scripts {
+    <script>
+        async function loadProducts(categoryId) {
+            const url = '@Url.Action("GetProducts", "Sales")' + (categoryId ? `?categoryId=${categoryId}` : '');
+            const response = await fetch(url);
+            const html = await response.text();
+            document.getElementById('productListContainer').innerHTML = html;
+        }
+
+        document.getElementById('categorySelect').addEventListener('change', function () {
+            loadProducts(this.value);
+        });
+
+        // Initial load
+        loadProducts();
+    </script>
+}

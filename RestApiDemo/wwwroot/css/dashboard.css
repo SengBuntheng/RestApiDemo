@@ -1,0 +1,166 @@
+﻿/* --- Dashboard Header --- */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+    .dashboard-header h1 {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+/* --- Dashboard Cards --- */
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .dashboard-card h2 {
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .dashboard-card p {
+        color: #6c757d;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+    }
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* --- Primary Action Card --- */
+.dashboard-card.primary-action {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+    .dashboard-card.primary-action .card-icon,
+    .dashboard-card.primary-action p {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .dashboard-card.primary-action h2 {
+        color: #ffffff;
+    }
+
+/* --- Point of Sale (POS) Interface --- */
+.pos-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    height: calc(100vh - 120px); /* Full height minus header/footer */
+}
+
+.product-panel, .cart-panel {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-panel-header, .cart-panel-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .product-panel-header h4, .cart-panel-header h4 {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+.product-panel-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.cart-panel-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.cart-panel-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+#cart-total-value {
+    color: var(--primary-color);
+}
+
+/* --- Cart Item Styling --- */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+.cart-item-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+}
+
+.cart-item-price {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cart-item-total {
+    font-weight: 600;
+    width: 80px;
+    text-align: right;
+}

@@ -1,0 +1,47 @@
+﻿@model ProductIndexViewModel
+
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="container">
+    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Product</a>
+    </div>
+
+    <div class="mb-3">
+        <!-- Category Filter -->
+        <form method="get" asp-action="Index">
+            <div class="d-flex">
+                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model.Products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <!-- Product Image -->
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://placehold.co/600x400/EEE/31343C?text=No+Image" : item.ImageUrl)" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;" />
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">@item.Description</p>
+                        <p><strong>Category:</strong> @item.Category?.Name"</p>
+                        <p><strong>Price:</strong> @item.Price.ToString("C")</p>
+                        <p><strong>Stock:</strong> @item.StockQuantity</p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

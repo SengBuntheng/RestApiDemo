@@ -1,0 +1,43 @@
+﻿@model IEnumerable<RestApiDemo.Entities.Customer>
+
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="container">
+    <h1 class="my-4">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-primary mb-3"><i class="fas fa-plus"></i> Add Customer</a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">No customers found.</div>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.Name</td>
+                        <td>@customer.Email</td>
+                        <td>@customer.Phone</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@customer.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="Edit" asp-route-id="@customer.Id" class="btn btn-secondary btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@customer.Id" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

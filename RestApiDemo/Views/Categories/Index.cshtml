@@ -1,0 +1,45 @@
+﻿@model IEnumerable<RestApiDemo.Entities.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1>@ViewData["Title"]</h1>
+        <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Add Category</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <strong>No categories found.</strong> Start by adding one.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-striped category-table">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.Name</td>
+                        <td>@category.Description</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                            <a asp-action="Details" asp-route-id="@category.Id" class="btn btn-info btn-sm"><i class="fas fa-eye"></i> Details</a>
+                            <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
