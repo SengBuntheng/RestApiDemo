@@ -1,4 +1,4 @@
-# ?? RestApiDemo: A Modern ASP.NET Core REST API
+#  RestApiDemo: A Modern ASP.NET Core REST API
 
 Welcome to **RestApiDemo**! This is a robust and scalable RESTful API built with the latest .NET technologies. It serves as a backend for a simple Point of Sale (POS) or e-commerce system, managing products, categories, customers, and sales.
 
@@ -13,11 +13,11 @@ Welcome to **RestApiDemo**! This is a robust and scalable RESTful API built with
 
 This API provides a solid foundation for a sales management application with the following features:
 
-* **??? Product Management:** Full CRUD operations for products, including details like name, price, and associated category.
-* **?? Category Management:** Organize products with categories, also with full CRUD functionality.
-* **?? Customer Management:** Keep track of your customers with create, read, update, and delete operations.
-* **?? Sales Tracking:** Record sales transactions, linking customers to the products they've purchased.
-* **?? Dashboard:** A home controller to display a summary dashboard with key metrics.
+* ** Product Management:** Full CRUD operations for products, including details like name, price, and associated category.
+* ** Category Management:** Organize products with categories, also with full CRUD functionality.
+* **Customer Management:** Keep track of your customers with create, read, update, and delete operations.
+* ** Sales Tracking:** Record sales transactions, linking customers to the products they've purchased.
+* ** Dashboard:** A home controller to display a summary dashboard with key metrics.
 
 ---
 
@@ -25,15 +25,15 @@ This API provides a solid foundation for a sales management application with the
 
 This project is built using a modern .NET stack, ensuring high performance and maintainability.
 
-* **Framework:** ASP.NET Core
-* **Language:** C#
-* **Database:** Entity Framework Core with migrations for database management. The database provider can be configured (e.g., SQL Server, PostgreSQL, SQLite).
-* **Architecture:** Follows a service-oriented architecture to separate business logic from the API controllers.
-* **Frontend:** Includes basic MVC views using Razor for simple testing and interaction with the API.
+* Framework:** ASP.NET Core
+* Language:** C#
+* Database:** Entity Framework Core with migrations for database management. The database provider can be configured (e.g., SQL Server, PostgreSQL, SQLite).
+* Architecture:** Follows a service-oriented architecture to separate business logic from the API controllers.
+* rontend:** Includes basic MVC views using Razor for simple testing and interaction with the API.
 
 ---
 
-## ?? Getting Started
+##   Getting Started
 
 To get a local copy up and running, follow these simple steps.
 
